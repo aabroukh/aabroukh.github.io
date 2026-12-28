@@ -1,0 +1,29 @@
+{%- comment -%} Collapsed author names, revealed on click. Params: authors, offset, count {%- endcomment -%}
+{%- assign more_authors_hide = include.count | append: " more author" -%}
+{%- if include.count > 1 -%}
+  {%- assign more_authors_hide = more_authors_hide | append: "s" -%}
+{%- endif -%}
+{%- assign more_authors_show = '' -%}
+{%- for author in include.authors offset: include.offset limit: include.count -%}
+  {%- assign more_authors_show = more_authors_show | append: author.first | append: " " | append: author.last -%}
+  {%- unless forloop.last -%}
+    {%- assign more_authors_show = more_authors_show | append: ", " -%}
+  {%- endunless -%}
+{%- endfor -%}
+<span
+        class="more-authors"
+        title="click to view {{more_authors_hide}}"
+        onclick="
+          var element = $(this);
+          element.attr('title', '');
+          var more_authors_text = element.text() == '{{more_authors_hide}}' ? '{{more_authors_show}}' : '{{more_authors_hide}}';
+          var cursorPosition = 0;
+          var textAdder = setInterval(function(){
+            element.text(more_authors_text.substring(0, cursorPosition + 1));
+            if (++cursorPosition == more_authors_text.length){
+              clearInterval(textAdder);
+            }
+        }, '{{site.more_authors_animation_delay}}');
+        "
+    >{{more_authors_hide}}</span>
+{%- comment -%} trims the trailing newline {%- endcomment -%}

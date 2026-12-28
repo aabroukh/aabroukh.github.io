@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper [Same Words, Different Judgements](https://arxiv.org/abs/2602.22710) was accepted to the NeurIPS Evaluation and Dataset track!
+Our paper [Same Words, Different Judgments](https://arxiv.org/abs/2602.22710) was accepted to the NeurIPS Evaluations & Datasets track!

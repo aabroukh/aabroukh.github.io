@@ -149,6 +149,34 @@ blockquote {
   }
 }
 
+// On phones, show a smaller photo with the address beside it
+@media (max-width: 575.98px) {
+  .profile {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    &.float-right,
+    &.float-left {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    figure {
+      flex: 0 0 42%;
+      margin: 0 1rem 0 0;
+    }
+
+    .address {
+      font-size: 0.75rem;
+
+      p {
+        display: block;
+      }
+    }
+  }
+}
+
 .post-description {
   margin-bottom: 2rem;
   font-size: 0.875rem;

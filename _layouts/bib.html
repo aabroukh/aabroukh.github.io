@@ -91,36 +91,30 @@
     {%- endif -%}
   {%- endfor -%}
   {%- assign more_authors = author_array_size | minus: author_array_limit -%}
-
-  {%- assign more_authors_hide = more_authors | append: " more author" -%}
   {%- if more_authors > 0 -%}
-    {%- if more_authors > 1 -%}
-      {%- assign more_authors_hide = more_authors_hide | append: "s" -%}
-    {%- endif -%}
-    {%- assign more_authors_show = '' -%}
+    {%- comment -%} If the site owner is among the hidden authors, keep their name visible, in order {%- endcomment -%}
+    {%- assign self_index = -1 -%}
     {%- for author in entry.author_array offset: author_array_limit -%}
-      {%- assign more_authors_show = more_authors_show | append: author.first | append: " " | append: author.last -%}
-      {%- unless forloop.last -%}
-        {%- assign more_authors_show = more_authors_show | append: ", " -%}
-      {%- endunless -%}
+      {%- if site.scholar.last_name contains author.last and site.scholar.first_name contains author.first -%}
+        {%- assign self_index = forloop.index0 | plus: author_array_limit -%}
+        {%- assign self_author = author -%}
+        {%- break -%}
+      {%- endif -%}
     {%- endfor -%}
-    , and
-    <span
-        class="more-authors"
-        title="click to view {{more_authors_hide}}"
-        onclick="
-          var element = $(this);
-          element.attr('title', '');
-          var more_authors_text = element.text() == '{{more_authors_hide}}' ? '{{more_authors_show}}' : '{{more_authors_hide}}';
-          var cursorPosition = 0;
-          var textAdder = setInterval(function(){
-            element.text(more_authors_text.substring(0, cursorPosition + 1));
-            if (++cursorPosition == more_authors_text.length){
-              clearInterval(textAdder);
-            }
-        }, '{{site.more_authors_animation_delay}}');
-        "
-    >{{more_authors_hide}}</span>
+    {%- if self_index >= 0 -%}
+      {%- assign hidden_before = self_index | minus: author_array_limit -%}
+      {%- assign after_offset = self_index | plus: 1 -%}
+      {%- assign hidden_after = author_array_size | minus: after_offset -%}
+      {%- if hidden_before > 0 -%}
+        , {% include more_authors.html authors=entry.author_array offset=author_array_limit count=hidden_before %}
+      {%- endif -%}
+      ,{% if hidden_after == 0 %} and{% endif %} <em>{{self_author.first}} {{self_author.last}}</em>
+      {%- if hidden_after > 0 -%}
+        , and {% include more_authors.html authors=entry.author_array offset=after_offset count=hidden_after %}
+      {%- endif -%}
+    {%- else -%}
+      , and {% include more_authors.html authors=entry.author_array offset=author_array_limit count=more_authors %}
+    {%- endif -%}
   {%- endif -%}
 
   </div>
